@@ -57,6 +57,7 @@
 	last = lg -1
 	unstage = restore --staged
 	lg = log --graph --abbrev-commit --decorate --pretty=format:'%C(yellow)%h%Creset -%C(red)%d%Creset %s %C(green)(%cr) %C(bold blue)<%an>%Creset'
+	cleanup = !git fetch --prune && git branch --merged | grep -vE '^[*+]|^[[:space:]]*(main|master|develop)$' | xargs -r git branch -d
 
 [include]
 	path = ~/.config/git/config.local
