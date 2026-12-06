@@ -31,7 +31,10 @@ local function block_cwd(block_id)
 end
 
 local function ghq(...)
-  local r, err = rex.exec({ "ghq", ... })
+  -- Actions run in the Rex server, which launchd starts with a bare PATH
+  -- (/usr/bin:/bin:...), so Homebrew's bin has to be added for ghq.
+  local path = "/opt/homebrew/bin:" .. (os.getenv("PATH") or "/usr/bin:/bin")
+  local r, err = rex.exec({ "ghq", ... }, { env = { PATH = path } })
   if r == nil then error(err, 0) end
   if not r.ok then error(r.stderr, 0) end
   return r.stdout
