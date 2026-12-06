@@ -5,9 +5,10 @@
 #   2. Install Homebrew if missing
 #   3. Install packages from Brewfile
 #   4. Symlink every file tracked by this repo into $HOME
-#   5. Install dev tool versions pinned in .config/mise/config.toml
+#   5. Set up Rex: terminfo + ssh guard, and app settings init.lua can't hold
 #   6. Install Claude Code via the official native installer if missing
-#   7. Install gh CLI extensions listed in gh-extensions
+#   7. Install dev tool versions pinned in .config/mise/config.toml
+#   8. Install gh CLI extensions listed in gh-extensions
 #
 # Usage: ./install.sh
 
@@ -84,6 +85,23 @@ prune_legacy_zsh_links() {
   done
 }
 
+setup_rex() {
+  # Rex isn't on Homebrew; its CLI ships inside the app and is only on PATH in
+  # Rex terminals, so look for it in the server bundle as well.
+  local rex_bin
+  rex_bin="$(command -v rex || true)"
+  local bundled="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+  [ -z "$rex_bin" ] && [ -x "$bundled" ] && rex_bin="$bundled"
+  if [ -z "$rex_bin" ]; then
+    log "Rex not installed, skipping its setup (re-run after installing Rex)"
+    return
+  fi
+  log "Setting up Rex (terminfo, ssh guard, app settings)"
+  # Installs xterm-rex into ~/.terminfo and adds an Include to ~/.ssh/config
+  "$rex_bin" terminfo setup
+  PATH="$(dirname "$rex_bin"):$PATH" "$REPO_DIR/.config/rex/app-settings.sh"
+}
+
 install_claude_code() {
   if command -v claude >/dev/null 2>&1; then
     log "Claude Code already installed, skipping"
@@ -135,6 +153,7 @@ main() {
   install_brew_bundle
   link_dotfiles
   prune_legacy_zsh_links
+  setup_rex
   install_claude_code
   install_mise_tools
   install_gh_extensions

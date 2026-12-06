@@ -44,6 +44,8 @@ _comp_options+=(globdots) # Offer dotfiles without typing the leading dot
 eval "$(pnpm completion zsh)"
 eval "$(witr completion zsh)"
 eval "$(wifilog completions zsh)"
+# rex's CLI is only on PATH inside Rex terminals
+(( $+commands[rex] )) && eval "$(rex completion zsh)"
 
 
 # enable fuzzy finder history

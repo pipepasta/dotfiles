@@ -35,9 +35,12 @@ The script does the following:
 2. Install Homebrew if it's not already there
 3. Run `brew bundle` to install packages, casks, and VS Code extensions from `Brewfile`
 4. Symlink every file tracked by this repo into `$HOME` (existing files get moved to `~/.dotfiles_backup/` first), then drop the pre-`ZDOTDIR` symlinks
-5. Run `mise install` to pull in the tool versions pinned in `.config/mise/config.toml`
-6. Install the gh CLI extensions listed in `gh-extensions`
-7. Remind you to create `~/.config/git/config.local` if it's missing
+5. Set up Rex if it's installed: `rex terminfo setup` (installs `xterm-rex` and adds an
+   ssh guard `Include` to `~/.ssh/config`), then apply the app settings `init.lua` can't
+   hold yet via `.config/rex/app-settings.sh` (font)
+6. Run `mise install` to pull in the tool versions pinned in `.config/mise/config.toml`
+7. Install the gh CLI extensions listed in `gh-extensions`
+8. Remind you to create `~/.config/git/config.local` if it's missing
 
 Run it from a real terminal: `sudo` reads the password from the terminal device,
 so piping the script through something without a TTY makes step 1 fail.

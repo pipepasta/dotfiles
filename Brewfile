@@ -42,6 +42,7 @@ brew "docker-buildx" # Plugin for buildx
 brew "colima" # Lightweight container runtime
 
 # Casks
+cask "font-fira-code-nerd-font" # Terminal font, see .config/rex/app-settings.sh
 cask "ghostty"
 cask "google-chrome"
 cask "intellij-idea"
