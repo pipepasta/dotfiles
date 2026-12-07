@@ -99,6 +99,8 @@ setup_rex() {
   log "Setting up Rex (terminfo, ssh guard, app settings)"
   # Installs xterm-rex into ~/.terminfo and adds an Include to ~/.ssh/config
   "$rex_bin" terminfo setup
+  # A running server read init.lua before link_dotfiles created it and doesn't watch the file
+  "$rex_bin" --autostart=false config reload >/dev/null 2>&1 || true
   PATH="$(dirname "$rex_bin"):$PATH" "$REPO_DIR/.config/rex/app-settings.sh"
 }
 
